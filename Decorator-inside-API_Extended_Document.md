@@ -1,0 +1,1 @@
+The aim of this page is to explain how we use decorators inside the API Extended Document an d to show how powerful they are.
