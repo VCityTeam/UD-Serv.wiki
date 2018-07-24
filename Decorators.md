@@ -142,3 +142,42 @@ after
 In this example, every parameter are send to the function that is decorated `old_function(*args, **kwargs)` but it can be totally possible to send only a part of the parameters or even other parameters.
 
 ***Note**: define `old_function(args, kwargs)` in the decorator can produce unexpected result because, in this case we send two parameters: the first one is a tuple and the second one is a dictionary. However, you can remove the `*` in the definition of the decorated function too, but it means that you cannot add additional position attributes in the decorator because tuples in python are immutable.*
+
+# Decorators in API Extended Document
+
+We use decorators in 
+[web_api.py](https://github.com/MEPP-team/UDV-server/blob/master/API_Extended_Document/api/web_api.py)
+in order to handle more easily the management of exceptions. So in term of structure, we want to execute some code inside a `try...except` block in a the same way whatever the code to execute.
+
+```python
+def send_response(old_function):
+    def new_function(*args, **kwargs):
+        try:
+            return jsonify(old_function(*args, **kwargs))
+        except psycopg2.IntegrityError:
+            return 'integrity error', 422
+        except sqlalchemy.orm.exc.NoResultFound:
+            return 'no result found', 204
+        except Exception as e:
+            info_logger.error(e)
+            return "unexpected error", 500
+
+    return new_function
+```
+
+The operations we want to make are procedure which are called only one time, it is not a function, for instance: 
+```python
+DocController.get_document_by_id(doc_id)
+```
+
+We cannot decorate this line, that's why we use a new function which takes a procedure and return it:
+```python
+@send_response
+def make_operation(operation_to_make):
+return operation_to_make()
+```
+This function is decorated so if we want to decorate the previous procedure, we just have to write:
+```python
+make_operation(lambda: DocController.get_document_by_id(doc_id))
+``` 
+`make operation` takes a function in parameter so we use a `lambda` function to transform the procedure into a function.
