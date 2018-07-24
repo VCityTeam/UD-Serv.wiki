@@ -15,13 +15,13 @@ The routes presented in the following will remain valid.
 
 |Method|Route|Description|Needed parameters
 | --- | --- | --- | --- |
-| `POST` | /addDocument | Creation of a new document | `title`, `subject`, `description`
-| `GET` | /getDocument/`doc_id`| Get the document with the id value is `doc_id` | 
-| `GET` | /getDocuments | Get all documents matching some criteria | 
-| `POST` | /editDocument/`doc_id` | Edit the document with the the id `doc_id` | 
-| `GET` | /deleteDocument/`doc_id` | Delete the document with the id `doc_id` | 
-| `GET` | /uploadFile/`doc_id` | Redirection to update file | 
-| `POST` | /uploadFile/`doc_id` | Update the file associated to the document `doc_id` | 
+| `POST` | [/addDocument](#addcoument) | Creation of a new document | `title`, `subject`, `description`
+| `GET` | [/getDocument/`doc_id`](#getDocument)| Get the document with the id value is `doc_id` | 
+| `GET` | [/getDocuments](#getDocuments) | Get all documents matching some criteria | 
+| `POST` | [/editDocument/`doc_id`](#editDocument) | Edit the document with the the id `doc_id` | 
+| `GET` | [/deleteDocument/`doc_id`](#deleteDocument) | Delete the document with the id `doc_id` | 
+| `GET` | [/uploadFile/`doc_id`](#uploadFile) | Redirection to update file | 
+| `POST` | [/uploadFile/`doc_id`](#uploadFile) | Update the file associated to the document `doc_id` | 
 
 ## Guided Tour functionalities
 
@@ -48,7 +48,7 @@ The routes presented in the following will remain valid.
 
 # Detailed functionalities
 
-## addDocument - Add a document
+## addDocument
 
 POST
 
@@ -58,74 +58,9 @@ POST
 ### Parameter
 
 Any parameter can be added in the request, but only those who are effectively present
-in the [document model]() wil be taken into account.
+in the [document model]() will be taken into account.
 
-### Success 200
-
-| Type | Description |
-| --- | --- |
-| Integer | Id of the added document |
-
-### Error 4xx
-
-| Code | Description |
-| --- | --- |
-| 400 Bad Request | At least one of the required parameter is missing. |
-
-## editDocument – Edit information of a document
-
-POST
-
-``
-/editDocument/{id of the document}
-``
-### Parameter
-
-| Field | Type | Description |
-| --- | --- | --- |
-| idDocument | Integer | Id of the document to edit. |
-| title | String | Title of the document. |
-| subject | String | Subject of the document. |
-| description | String | Description of the document. |
-| refDate | String | Reference date of the document. |
-| publicationDate | String | Publication date of the document. |
-| type | String | Type of the document. |
-| quaternionX | Double | X axis of the rotation of the document. |
-| quaternionY | Double | Y axis of the rotation of the document. |
-| quaternionZ | Double | Z axis of the rotation of the document. |
-| quaternionW | Double | W axis of the rotation of the document. |
-| positionX | Double | X axis of the coordinates of the document. |
-| positionY | Double | Y axis of the coordinates of the document. |
-| positionZ | Double | Z axis of the coordinates of the document. |
-
-### Error 4xx
-
-| Code | Description |
-| --- | --- |
-| 400 Bad Request | At least one of the required parameter is missing. |
-| 404 Not Found | The requested document doesn&#39;t exists. |
-
-## deleteDocument – Delete a document
-
-POST
-
-``
-/deleteDocument/{id of the document}
-``
-### Parameter
-
-| Field | Type | Description |
-| --- | --- | --- |
-| idDocument | Integer | Id of the document to delete |
-
-### Error 4xx
-
-| Code | Description |
-| --- | --- |
-| 400 Bad Request | At least one of the required parameter is missing. |
-| 404 Not Found | The requested document doesn&#39;t exists. |
-
-## getDocument – Get information of a document
+## getDocument
 
 GET
 
@@ -137,16 +72,6 @@ GET
 | Field | Type | Description |
 | --- | --- | --- |
 | idDocument | Integer | Id of the document requested. |
-
-### Success 200
-
-| Type | Description |
-| --- | --- |
-| String | json string that contains information about the document. |
-
-
-
-
 
 Response (example):
 
@@ -176,21 +101,15 @@ Response (example):
     }
 }
 ```
-## Error 4xx
 
-| Code | Description |
-| --- | --- |
-| 400 Bad Request | At least one of the required parameter is missing. |
-| 404 Not Found | The requested document doesn&#39;t exists. |
-
-# getDocuments – Get information of all documents filtered by the parameters provided
+## getDocuments
 
 GET
 
 ``
 /getDocuments
 ``
-## Parameters
+### Parameters
 
 | dateType (optional) | String | Specify the type of date used to filter the documents. (&#39;refDate&#39; or &#39;publicationDate&#39; for example) |
 | --- | --- | --- |
@@ -203,7 +122,7 @@ GET
 | keyword (optional) | String | Keyword that will be used to filter the documents. |
 | Limit (optional) | Integer | Specify the number of documents that will be returned. |
 
-## Success 200
+### Success 200
 
 | Type | Description |
 | --- | --- |
@@ -265,3 +184,43 @@ Response (example):
     }
 ]
 ```
+
+## editDocument
+
+POST
+
+``
+/editDocument/{id of the document}
+``
+### Parameter
+
+| Field | Type | Description |
+| --- | --- | --- |
+| idDocument | Integer | Id of the document to edit. |
+| title | String | Title of the document. |
+| subject | String | Subject of the document. |
+| description | String | Description of the document. |
+| refDate | String | Reference date of the document. |
+| publicationDate | String | Publication date of the document. |
+| type | String | Type of the document. |
+| quaternionX | Double | X axis of the rotation of the document. |
+| quaternionY | Double | Y axis of the rotation of the document. |
+| quaternionZ | Double | Z axis of the rotation of the document. |
+| quaternionW | Double | W axis of the rotation of the document. |
+| positionX | Double | X axis of the coordinates of the document. |
+| positionY | Double | Y axis of the coordinates of the document. |
+| positionZ | Double | Z axis of the coordinates of the document. |
+
+## deleteDocument – Delete a document
+
+POST
+
+``
+/deleteDocument/{id of the document}
+``
+### Parameter
+
+| Field | Type | Description |
+| --- | --- | --- |
+| idDocument | Integer | Id of the document to delete |
+
