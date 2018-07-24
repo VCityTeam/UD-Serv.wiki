@@ -13,60 +13,60 @@ The routes presented in the following will remain valid.
 
 ## Extended Document functionalities
 
-|Method|Route|Description|Needed parameters
-| --- | --- | --- | --- |
-| `POST` | [/addDocument](#addocument) | Creation of a new document | `title`, `subject`, `description`
-| `GET` | [/getDocument/`doc_id`](#getdocument)| Get the document with the id value is `doc_id` | 
-| `GET` | [/getDocuments](#getdocuments) | Get all documents matching some criteria | 
-| `POST` | [/editDocument/`doc_id`](#editdocument) | Edit the document with the the id `doc_id` | 
-| `GET` | [/deleteDocument/`doc_id`](#deletedocument) | Delete the document with the id `doc_id` | 
-| `GET` | [/uploadFile/`doc_id`](#uploadfile) | Redirection to update file | 
-| `POST` | [/uploadFile/`doc_id`](#uploadfile) | Update the file associated to the document `doc_id` | 
+| Method | Route                                   | Description                | Needed parameters                |
+| ------ | --------------------------------------- | -------------------------- | -------------------------------- |
+| `POST` | [/addDocument](#adddocument)            | Creation of a new document | `title`, `subject`, description` |
+| `GET`  | [/getDocument/`doc_id`](#getdocument)   | Get the document with the id value is `doc_id`|               |
+| `GET`  | [/getDocuments](#getdocuments)          | Get all documents matching some criteria |                    |
+| `POST` | [/editDocument/`doc_id`](#editdocument) | Edit the document with the the id `doc_id`|                   | 
+| `GET`  | [/deleteDocument/`doc_id`](#deletedocument) | Delete the document with the id `doc_id` |                |
+| `GET`  | [/uploadFile/`doc_id`](#uploadfile)     | Redirection to update file |                                  |
+| `POST` | [/uploadFile/`doc_id`](#uploadfile)     | Update the file associated to the document `doc_id` |         |
 
 ## Guided Tour functionalities
 
-|Method|Route|Description|needed Parameters
-| --- | --- | --- | --- |
-| `GET` | /addGuidedTour | Creation of a guided tour | `name`, `description`
-| `GET` | /getGuidedTour/`tour_id` | Get the guided tour with the id 'tour_id' |
-| `GET` | /getGuidedTours | Get the guided tours matching some criteria | 
-| `GET` | /addDocumentToGuidedTour | Add a document to a guided tour | `doc_id` |
-| `POST`| /editGuidedTourDocument/`tour_id` | Edit a document associated with `tour_id` | `doc_position`
-| `GET`| /deleteGuidedTour/`tour_id` | Delete the tour with the id `tour_id`|
+| Method | Route                                                | Description               | Needed Parameters      |
+| ------ | ---------------------------------------------------- | --------------------------| ---------------------- |
+| `GET`  | [/addGuidedTour](#addguidedtour)                     | Creation of a guided tour | `name`, `description`  |
+| `GET`  | [/getGuidedTour/`tour_id`](#getguidedtour)           | Get the guided tour with the id 'tour_id' |        |
+| `GET`  | [/getGuidedTours](#getguidedtour)                    | Get the guided tours matching some criteria        | 
+| `GET`  | [/addDocumentToGuidedTour](#adddocumenttoguidedtour) | Add a document to a guided tour | `doc_id`         |
+| `POST` | [/editGuidedTourDocument/`tour_id`](#editguidedtourdocument)| Edit a document associated with `tour_id` |                                `doc_position` |
+| `GET`  | [/deleteGuidedTour/`tour_id`](#deleteGuidedTour)     | Delete the tour with the id `tour_id` |            |
 
 ## HTTP Status Code
 
-|Code|Description|
-| --- | --- |
-| **200** | Everything is fine |
-| **204** | No result were found |
-| **400** | At least one parameter is missing 
-| **404** | The ressource does not exist |
-| **405** | Method not allowed |
-| **422** | SQL integrity error (not null, etc.)
-| **500** | An internal error happen 
+| Code    | Description                          |
+| ------- | ------------------------------------ |
+| **200** | Everything is fine                   |
+| **204** | No result were found                 |
+| **400** | At least one parameter is missing    |
+| **404** | The ressource does not exist         |
+| **405** | Method not allowed                   |
+| **422** | SQL integrity error (not null, etc.) |
+| **500** | An internal error happen             |
 
 # Detailed functionalities
 
 ## addDocument
 
-POST
+POST/GET
 
-``
-/addDocument
-``
+`/addDocument`
+
 ### Parameter
 
 Any parameter can be added in the request, but only those who are effectively present
 in the [document model]() will be taken into account.
 
+*Go back to the [list](#extended-document-functionalities)*
+
 ## getDocument
 
 GET
 
-``
-/getDocument/{id of the document}
-``
+`/getDocument/{id of the document}`
+
 ### Parameter
 
 | Field | Type | Description |
@@ -102,13 +102,14 @@ Response (example):
 }
 ```
 
+*Go back to the [list](#extended-document-functionalities)*
+
 ## getDocuments
 
 GET
 
-``
-/getDocuments
-``
+`/getDocuments`
+
 ### Parameters
 
 | dateType (optional) | String | Specify the type of date used to filter the documents. (&#39;refDate&#39; or &#39;publicationDate&#39; for example) |
@@ -127,8 +128,6 @@ GET
 | Type | Description |
 | --- | --- |
 | String | json string that contains information about all documents. If two date are provided, return the documents between them. If only the first date is provided, return all the documents with the same or a greater date. If only the second date is provided, return all the documents with the same or a lower date. |
-
-
 
 Response (example):
 
@@ -185,13 +184,14 @@ Response (example):
 ]
 ```
 
+*Go back to the [list](#extended-document-functionalities)*
+
 ## editDocument
 
 POST
 
-``
-/editDocument/{id of the document}
-``
+`/editDocument/{id of the document}`
+
 ### Parameter
 
 | Field | Type | Description |
@@ -211,16 +211,78 @@ POST
 | positionY | Double | Y axis of the coordinates of the document. |
 | positionZ | Double | Z axis of the coordinates of the document. |
 
-## deleteDocument – Delete a document
+*Go back to the [list](#extended-document-functionalities)*
+
+## deleteDocument
 
 POST
 
-``
-/deleteDocument/{id of the document}
-``
+`/deleteDocument/{id of the document}`
+
 ### Parameter
 
 | Field | Type | Description |
 | --- | --- | --- |
 | idDocument | Integer | Id of the document to delete |
 
+*Go back to the [list](#extended-document-functionalities)*
+
+## uploadFile
+
+POST
+
+`/uploadFile/{id of the document}`
+
+*Go back to the [list](#extended-document-functionalities)*
+
+
+## addGuidedTour
+
+GET
+
+`/addGuidedTour`
+
+*Go back to the [list](#guided-tour-functionalities)*
+
+
+## getGuidedTour
+
+GET
+
+`/getGuidedTour/{id of the guided tour}`
+
+*Go back to the [list](#guided-tour-functionalities)*
+
+
+## getGuidedTours
+
+GET
+
+`/getGuidedTours/{id of the guided tour}`
+
+*Go back to the [list](#guided-tour-functionalities)*
+
+
+## addDocumentToGuidedTour
+
+GET
+
+`/addDocumentToGuidedTour`
+
+*Go back to the [list](#guided-tour-functionalities)*
+
+## editGuidedTourDocument
+
+GET
+
+`/editGuidedTourDocument/tour_id`
+
+*Go back to the [list](#guided-tour-functionalities)*
+
+## deleteGuidedTour
+
+GET
+
+`/deleteGuidedTour/tour_id`
+
+*Go back to the [list](#guided-tour-functionalities)*
