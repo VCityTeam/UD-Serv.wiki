@@ -1,35 +1,85 @@
-# addDocument - Add a document
+# Preamble
+
+This document presents all the functionalities provided by the API Extended Document.
+This API is available on this [[server|http://rict.liris.cnrs.fr:9095/]].
+
+***Note***: 
+In the following, we consider that the default route is `http://rict.liris.cnrs.fr:9095`.
+However if you do not want to use this server, you can run your own localhost server by following 
+[these instructions](https://github.com/MEPP-team/UDV-server/blob/master/API_Extended_Document/INSTALL.md).
+The routes presented in the following will remain valid.
+
+# Available functionalities
+
+## Extended Document functionalities
+
+|Method|Route|Description|Needed parameters
+| --- | --- | --- | --- |
+| `POST` | /addDocument | Creation of a new document | `title`, `subject`, `description`
+| `GET` | /getDocument/`doc_id`| Get the document with the id value is `doc_id` | 
+| `GET` | /getDocuments | Get all documents matching some criteria | 
+| `POST` | /editDocument/`doc_id` | Edit the document with the the id `doc_id` | 
+| `GET` | /deleteDocument/`doc_id` | Delete the document with the id `doc_id` | 
+| `GET` | /uploadFile/`doc_id` | Redirection to update file | 
+| `POST` | /uploadFile/`doc_id` | Update the file associated to the document `doc_id` | 
+
+## Guided Tour functionalities
+
+|Method|Route|Description|needed Parameters
+| --- | --- | --- | --- |
+| `GET` | /addGuidedTour | Creation of a guided tour | `name`, `description`
+| `GET` | /getGuidedTour/`tour_id` | Get the guided tour with the id 'tour_id' |
+| `GET` | /getGuidedTours | Get the guided tours matching some criteria | 
+| `GET` | /addDocumentToGuidedTour | Add a document to a guided tour | `doc_id` |
+| `POST`| /editGuidedTourDocument/`tour_id` | Edit a document associated with `tour_id` | `doc_position`
+| `GET`| /deleteGuidedTour/`tour_id` | Delete the tour with the id `tour_id`|
+
+## HTTP Status Code
+
+|Code|Description|
+| --- | --- |
+| **200** | Everything is fine |
+| **204** | No result were found |
+| **400** | At least one parameter is missing 
+| **404** | The ressource does not exist |
+| **405** | Method not allowed |
+| **422** | SQL integrity error (not null, etc.)
+| **500** | An internal error happen 
+
+# Detailed functionalities
+
+## addDocument - Add a document
 
 POST
 
 ``
 /addDocument
 ``
-## Parameter
+### Parameter
 
 Any parameter can be added in the request, but only those who are effectively present
 in the [document model]() wil be taken into account.
 
-## Success 200
+### Success 200
 
 | Type | Description |
 | --- | --- |
 | Integer | Id of the added document |
 
-## Error 4xx
+### Error 4xx
 
 | Code | Description |
 | --- | --- |
 | 400 Bad Request | At least one of the required parameter is missing. |
 
-# editDocument – Edit information of a document
+## editDocument – Edit information of a document
 
 POST
 
 ``
 /editDocument/{id of the document}
 ``
-## Parameter
+### Parameter
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -48,47 +98,47 @@ POST
 | positionY | Double | Y axis of the coordinates of the document. |
 | positionZ | Double | Z axis of the coordinates of the document. |
 
-## Error 4xx
+### Error 4xx
 
 | Code | Description |
 | --- | --- |
 | 400 Bad Request | At least one of the required parameter is missing. |
 | 404 Not Found | The requested document doesn&#39;t exists. |
 
-# deleteDocument – Delete a document
+## deleteDocument – Delete a document
 
 POST
 
 ``
 /deleteDocument/{id of the document}
 ``
-## Parameter
+### Parameter
 
 | Field | Type | Description |
 | --- | --- | --- |
 | idDocument | Integer | Id of the document to delete |
 
-## Error 4xx
+### Error 4xx
 
 | Code | Description |
 | --- | --- |
 | 400 Bad Request | At least one of the required parameter is missing. |
 | 404 Not Found | The requested document doesn&#39;t exists. |
 
-# getDocument – Get information of a document
+## getDocument – Get information of a document
 
 GET
 
 ``
 /getDocument/{id of the document}
 ``
-## Parameter
+### Parameter
 
 | Field | Type | Description |
 | --- | --- | --- |
 | idDocument | Integer | Id of the document requested. |
 
-## Success 200
+### Success 200
 
 | Type | Description |
 | --- | --- |
