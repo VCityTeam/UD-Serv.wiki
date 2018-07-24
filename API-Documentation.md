@@ -15,13 +15,13 @@ The routes presented in the following will remain valid.
 
 |Method|Route|Description|Needed parameters
 | --- | --- | --- | --- |
-| `POST` | [/addDocument](#addcoument) | Creation of a new document | `title`, `subject`, `description`
-| `GET` | [/getDocument/`doc_id`](#getDocument)| Get the document with the id value is `doc_id` | 
-| `GET` | [/getDocuments](#getDocuments) | Get all documents matching some criteria | 
-| `POST` | [/editDocument/`doc_id`](#editDocument) | Edit the document with the the id `doc_id` | 
-| `GET` | [/deleteDocument/`doc_id`](#deleteDocument) | Delete the document with the id `doc_id` | 
-| `GET` | [/uploadFile/`doc_id`](#uploadFile) | Redirection to update file | 
-| `POST` | [/uploadFile/`doc_id`](#uploadFile) | Update the file associated to the document `doc_id` | 
+| `POST` | [/addDocument](#addocument) | Creation of a new document | `title`, `subject`, `description`
+| `GET` | [/getDocument/`doc_id`](#getdocument)| Get the document with the id value is `doc_id` | 
+| `GET` | [/getDocuments](#getdocuments) | Get all documents matching some criteria | 
+| `POST` | [/editDocument/`doc_id`](#editdocument) | Edit the document with the the id `doc_id` | 
+| `GET` | [/deleteDocument/`doc_id`](#deletedocument) | Delete the document with the id `doc_id` | 
+| `GET` | [/uploadFile/`doc_id`](#uploadfile) | Redirection to update file | 
+| `POST` | [/uploadFile/`doc_id`](#uploadfile) | Update the file associated to the document `doc_id` | 
 
 ## Guided Tour functionalities
 
