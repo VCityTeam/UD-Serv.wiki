@@ -28,7 +28,7 @@ def print_call():
     print("call")
 ```
 
-Now we can call the function **print_call **like we usually do:
+Now we can call the function **print_call** like we usually do:
 ```python
 >>> print_call()
 before the call
@@ -73,10 +73,24 @@ def my_decorator2(old_function):
 
 And then we can call **print_user_name** and **print_user_age**:
 ```python
->>> print_user_name("before", "after", "Dominique")
+>>> print_user_name("before", "after", "Luke")
 before
-Your name is Dominique
+Your name is Luke
 after
+```
+
+In term of process this is equivalent to :
+```python
+def print_user_name(name):
+    print("Your name is", name)
+
+
+def new_function(param1, param2, name):
+    print(param1)
+    print_user_name(name)
+    print(param2)
+
+new_function("before", "after", "Luke")
 ```
 
 # Function with variable parameters
