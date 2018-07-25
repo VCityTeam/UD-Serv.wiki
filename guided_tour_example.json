@@ -42,7 +42,7 @@
       "tour_id": 1,
       "text1": "text 1",
       "text2": "text 2",
-      "title": null,
+      "title": "Title of the document",
       "doc_position": 1,
       "document": {
         "idDocument": 36,
