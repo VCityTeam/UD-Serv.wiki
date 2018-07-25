@@ -170,14 +170,11 @@ The operations we want to make are procedure which are called only one time, it 
 DocController.get_document_by_id(doc_id)
 ```
 
-We cannot decorate this line, that's why we use a new function which takes a procedure and return it:
+We cannot decorate this line directly, because a decorator decorate only function. That's why we use an anonymous function (also called lambda function) on whose we apply the decorator directly:
+
 ```python
-@send_response
-def make_operation(operation_to_make):
-return operation_to_make()
+send_response(lambda: DocController.get_document_by_id(doc_id))()
 ```
-This function is decorated so if we want to decorate the previous procedure, we just have to write:
-```python
-make_operation(lambda: DocController.get_document_by_id(doc_id))
-``` 
-`make operation` takes a function in parameter so we use a `lambda` function to transform the procedure into a function.
+
+***Warning**: Do not forget `()` at the end ! Otherwise it is not a function anymore*
+
