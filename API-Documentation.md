@@ -13,15 +13,16 @@ The routes presented in the following will remain valid.
 
 ## Extended Document functionalities
 
-| Method | Route                                       | Description                                         |
-| ------ | ------------------------------------------- | --------------------------------------------------- |
-| `POST` | [/addDocument](#adddocument)                | Creation of a new document                          |
-| `GET`  | [/getDocument/`doc_id`](#getdocument)       | Get the document with the id value is `doc_id`      |
-| `GET`  | [/getDocuments](#getdocuments)              | Get all documents matching some criteria            |
-| `POST` | [/editDocument/`doc_id`](#editdocument)     | Edit the document with the the id `doc_id`          |
-| `GET`  | [/deleteDocument/`doc_id`](#deletedocument) | Delete the document with the id `doc_id`            |
-| `GET`  | [/uploadFile/`doc_id`](#uploadfile)         | Redirection to update file                          |
-| `POST` | [/uploadFile/`doc_id`](#uploadfile)         | Update the file associated to the document `doc_id` |
+| Method | Route                                              | Description                                         |
+| ------ | -------------------------------------------------- | --------------------------------------------------- |
+| `POST` | [/addDocument](#adddocument)                       | Creation of a new document                          |
+| `GET`  | [/getDocument/`doc_id`](#getdocument)              | Get the document with the id value is `doc_id`      |
+| `GET`  | [/getDocuments](#getdocuments)                     | Get all documents matching some criteria            |
+| `POST` | [/editDocument/`doc_id`](#editdocument)            | Edit the document with the the id `doc_id`          |
+| `GET`  | [/deleteDocument/`doc_id`](#deletedocument)        | Delete the document with the id `doc_id`            |
+| `GET`  | [/uploadFile/`doc_id`](#uploadfile)                | Redirection to update file                          |
+| `POST` | [/uploadFile/`doc_id`](#uploadfile)                | Update the file associated to the document `doc_id` |
+| `GET`  | [/getFile/`filename`](#getfile) | Download `filename`from the server
 
 ## Guided Tour functionalities
 
@@ -31,8 +32,9 @@ The routes presented in the following will remain valid.
 | `GET`  | [/getGuidedTour/`tour_id`](#getguidedtour)                  | Get the guided tour with the id 'tour_id'   |
 | `GET`  | [/getGuidedTours](#getguidedtour)                           | Get the guided tours matching some criteria | 
 | `GET`  | [/addDocumentToGuidedTour](#adddocumenttoguidedtour)        | Add a document to a guided tour             |
-| `POST` | [/editGuidedTourDocument/`tour_id`](#editguidedtourdocument)| Edit a document associated with `tour_id`   |                                
-| `GET`  | [/deleteGuidedTour/`tour_id`](#deleteGuidedTour)            | Delete the tour with the id `tour_id`       |
+| `POST` | [/editGuidedTour/`tour_id`](#editguidedtourdocument)        | Edit the guided tour with the id `tour_id`  |                                
+| `POST` | [/editGuidedTourDocument/`tour_id`](#editguidedtour)        | Edit a document associated with `tour_id`   |                                
+| `GET`  | [/deleteGuidedTour/`tour_id`](#deleteguidedtour)            | Delete the tour with the id `tour_id`       |
 
 ## HTTP Status Code
 
@@ -57,7 +59,7 @@ POST
 `/addDocument`
 
 - Create a new document with the values passed in parameters. Some of these parameters are needed.
-- Return the [document](../document_example.json) just created in a JSON format.
+- Return the [document](document_example.json) just created in a JSON format.
 
 ### Parameters
 
@@ -88,7 +90,7 @@ GET
 
 `/getDocument/{doc_id}`
 
-- Return the [document](../document_example.json) whose the id is equal to `doc_id`.
+- Return the [document](document_example.json) whose the id is equal to `doc_id`.
 
 ### Variable
 
@@ -104,7 +106,7 @@ GET
 
 `/getDocuments`
 
-- Return a [list of documents](../documents_example.json) matching the criteria, given in parameter
+- Return a [list of documents](documents_example.json) matching the criteria, given in parameter
 
 ### Parameters
 
@@ -140,7 +142,7 @@ POST
 `/editDocument/{doc_id}`
 
 - Update the content of the document whose the id is equal to `doc_id`.
-- Return the updated [document](../document_example.json).
+- Return the updated [document](document_example.json).
 
 ### Variable
 
@@ -182,22 +184,41 @@ Delete the document whose the id is equal to `doc_id`
 | ---------- | ------- | ------------------ |
 | **doc_id** | Integer | Id of the document |
 
-### Parameter
-
-| Field | Type | Description |
-| --- | --- | --- |
-| idDocument | Integer | Id of the document to delete |
-
 *Go back to the [list](#extended-document-functionalities)*
 
 ## uploadFile
 
+GET
+
+`/uploadFile/{doc_id}`
+
+- Redirect on an html page from whom we can upload a file to the server
+- When we push the button `upload` it will send the post request just below.
+- The file is send using `form data`
+
 POST
 
-`/uploadFile/{id of the document}`
+`/uploadFile/{doc_id}`
+
+- Upload to the server a file, it will be save as `{doc_id}.{ext}` where `ext` is the extension of the original file.
 
 *Go back to the [list](#extended-document-functionalities)*
 
+### getFile
+
+GET
+
+`getFile/{filename}`
+
+- Download the file, if it exists, located in the server whose name is `filename`
+
+### Variable
+
+| Name     | Type   | Description             |
+| -------- | ------ | ----------------------- |
+| filename | string | name of the file to get |
+
+*Go back to the [list](#extended-document-functionalities)*
 
 ## addGuidedTour
 
@@ -205,32 +226,83 @@ GET
 
 `/addGuidedTour`
 
-*Go back to the [list](#guided-tour-functionalities)*
+- Create a new guided tour with the values passed in parameters.
+- Return the [guided tour](guided_tour_example.json) just created in a JSON format.
 
+### Parameters
+
+| Needed | Parameter       | Type   | Description                    |
+| ------ | --------------- | ------ | ------------------------------ |
+| ✔️     | **name**        | string | Name of the guided tour        |
+| ✔️     | **description** | string | Description of the guided tour |
+
+*Go back to the [list of functionalities](#guided-tour-functionalities)*
 
 ## getGuidedTour
 
 GET
 
-`/getGuidedTour/{id of the guided tour}`
+`/getGuidedTour/{tour_id}`
+
+- Return the [guided tour](guided_tour_example.json) whose the id is equal to `tour_id`.
+
+### Variable
+
+| Name        | Type    | Description        |
+| ----------- | ------- | ------------------ |
+| **tour_id** | Integer | Id of the document |
 
 *Go back to the [list](#guided-tour-functionalities)*
-
 
 ## getGuidedTours
 
-GET
+GET/POST
 
-`/getGuidedTours/{id of the guided tour}`
+`/getGuidedTours`
+
+- Return [all guided tours](guided_tours_example.json)
 
 *Go back to the [list](#guided-tour-functionalities)*
-
 
 ## addDocumentToGuidedTour
 
 GET
 
 `/addDocumentToGuidedTour`
+
+- Add the document whose the id is equal to `doc_id` to the guided tour whose the id is equal to `tour_id`.
+- Return the updated [guided tour](guided_tour_example.json)
+
+### Parameters
+
+| Needed | Parameter       | Type   | Description                    |
+| ------ | --------------- | ------ | ------------------------------ |
+| ✔️     | **name**        | string | Name of the guided tour        |
+| ✔️     | **description** | string | Description of the guided tour |
+
+*Go back to the [list](#guided-tour-functionalities)*
+
+## editGuidedTour
+
+GET
+
+`/editGuidedTour/tour_id`
+
+- Update the guided tour whose the id is equal to `tour_id`
+- Return the updated [guided tour](guided_tour_example.json)
+
+### Variable
+
+| Name       | Type     | Description          |
+| ---------- | -------- | -------------------- |
+| **tour_id** | Integer | Id of the guided tour|
+
+### Parameters
+
+| Needed | Parameter       | Type   | Description                    |
+| ------ | --------------- | ------ | ------------------------------ |
+| ✔️     | **name**        | string | Name of the guided tour        |
+| ✔️     | **description** | string | Description of the guided tour |
 
 *Go back to the [list](#guided-tour-functionalities)*
 
@@ -240,6 +312,20 @@ GET
 
 `/editGuidedTourDocument/tour_id`
 
+### Variable
+
+| Name       | Type     | Description          |
+| ---------- | -------- | -------------------- |
+| **tour_id** | Integer | Id of the guided tour|
+
+### Parameters
+
+| Needed | Parameter | Type   | Description                              |
+| ------ | ----------| ------ | ---------------------------------------- |
+| ❌     | **text1** | string | information text 1 about the document    |
+| ❌     | **text2** | string | information text 2 about the document    |
+| ❌     | **title** | string | title of the document in the guided tour |
+
 *Go back to the [list](#guided-tour-functionalities)*
 
 ## deleteGuidedTour
@@ -247,5 +333,13 @@ GET
 GET
 
 `/deleteGuidedTour/tour_id`
+
+- Delete the guided tour whose the id is equal to `tour_id`
+
+### Variable
+
+| Name       | Type     | Description          |
+| ---------- | -------- | -------------------- |
+| **tour_id** | Integer | Id of the guided tour|
 
 *Go back to the [list](#guided-tour-functionalities)*
