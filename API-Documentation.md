@@ -186,7 +186,7 @@ Delete the document whose the id is equal to `doc_id`
 
 *Go back to the [list](#extended-document-functionalities)*
 
-## uploadFile
+## uploadFile 
 
 GET
 
@@ -270,15 +270,15 @@ GET
 
 `/addDocumentToGuidedTour`
 
-- Add the document whose the id is equal to `doc_id` to the guided tour whose the id is equal to `tour_id`.
+- Add the document whose id is equal to `doc_id` to the guided tour whose the id is equal to `tour_id`.
 - Return the updated [guided tour](guided_tour_example.json)
 
 ### Parameters
 
 | Needed | Parameter       | Type   | Description                    |
 | ------ | --------------- | ------ | ------------------------------ |
-| ✔️     | **name**        | string | Name of the guided tour        |
-| ✔️     | **description** | string | Description of the guided tour |
+| ✔️     | **tour_id**      | string | ID of the guided tour        |
+| ✔️     | **doc_id** | string | ID of the document  |
 
 *Go back to the [list](#guided-tour-functionalities)*
 
