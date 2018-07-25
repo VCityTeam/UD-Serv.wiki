@@ -13,26 +13,26 @@ The routes presented in the following will remain valid.
 
 ## Extended Document functionalities
 
-| Method | Route                                   | Description                | Needed parameters                |
-| ------ | --------------------------------------- | -------------------------- | -------------------------------- |
-| `POST` | [/addDocument](#adddocument)            | Creation of a new document | `title`, `subject`, description` |
-| `GET`  | [/getDocument/`doc_id`](#getdocument)   | Get the document with the id value is `doc_id`|               |
-| `GET`  | [/getDocuments](#getdocuments)          | Get all documents matching some criteria |                    |
-| `POST` | [/editDocument/`doc_id`](#editdocument) | Edit the document with the the id `doc_id`|                   | 
-| `GET`  | [/deleteDocument/`doc_id`](#deletedocument) | Delete the document with the id `doc_id` |                |
-| `GET`  | [/uploadFile/`doc_id`](#uploadfile)     | Redirection to update file |                                  |
-| `POST` | [/uploadFile/`doc_id`](#uploadfile)     | Update the file associated to the document `doc_id` |         |
+| Method | Route                                       | Description                                         |
+| ------ | ------------------------------------------- | --------------------------------------------------- |
+| `POST` | [/addDocument](#adddocument)                | Creation of a new document                          |
+| `GET`  | [/getDocument/`doc_id`](#getdocument)       | Get the document with the id value is `doc_id`      |
+| `GET`  | [/getDocuments](#getdocuments)              | Get all documents matching some criteria            |
+| `POST` | [/editDocument/`doc_id`](#editdocument)     | Edit the document with the the id `doc_id`          |
+| `GET`  | [/deleteDocument/`doc_id`](#deletedocument) | Delete the document with the id `doc_id`            |
+| `GET`  | [/uploadFile/`doc_id`](#uploadfile)         | Redirection to update file                          |
+| `POST` | [/uploadFile/`doc_id`](#uploadfile)         | Update the file associated to the document `doc_id` |
 
 ## Guided Tour functionalities
 
-| Method | Route                                                | Description               | Needed Parameters      |
-| ------ | ---------------------------------------------------- | --------------------------| ---------------------- |
-| `GET`  | [/addGuidedTour](#addguidedtour)                     | Creation of a guided tour | `name`, `description`  |
-| `GET`  | [/getGuidedTour/`tour_id`](#getguidedtour)           | Get the guided tour with the id 'tour_id' |        |
-| `GET`  | [/getGuidedTours](#getguidedtour)                    | Get the guided tours matching some criteria        | 
-| `GET`  | [/addDocumentToGuidedTour](#adddocumenttoguidedtour) | Add a document to a guided tour | `doc_id`         |
-| `POST` | [/editGuidedTourDocument/`tour_id`](#editguidedtourdocument)| Edit a document associated with `tour_id` |                                `doc_position` |
-| `GET`  | [/deleteGuidedTour/`tour_id`](#deleteGuidedTour)     | Delete the tour with the id `tour_id` |            |
+| Method | Route                                                       | Description                                 |
+| ------ | ----------------------------------------------------------- | ------------------------------------------- | 
+| `GET`  | [/addGuidedTour](#addguidedtour)                            | Creation of a guided tour                   |
+| `GET`  | [/getGuidedTour/`tour_id`](#getguidedtour)                  | Get the guided tour with the id 'tour_id'   |
+| `GET`  | [/getGuidedTours](#getguidedtour)                           | Get the guided tours matching some criteria | 
+| `GET`  | [/addDocumentToGuidedTour](#adddocumenttoguidedtour)        | Add a document to a guided tour             |
+| `POST` | [/editGuidedTourDocument/`tour_id`](#editguidedtourdocument)| Edit a document associated with `tour_id`   |                                
+| `GET`  | [/deleteGuidedTour/`tour_id`](#deleteGuidedTour)            | Delete the tour with the id `tour_id`       |
 
 ## HTTP Status Code
 
@@ -41,66 +41,60 @@ The routes presented in the following will remain valid.
 | **200** | Everything is fine                   |
 | **204** | No result were found                 |
 | **400** | At least one parameter is missing    |
-| **404** | The ressource does not exist         |
+| **404** | The resource does not exist         |
 | **405** | Method not allowed                   |
 | **422** | SQL integrity error (not null, etc.) |
 | **500** | An internal error happen             |
 
 # Detailed functionalities
 
+***Note***: The type date is just a string with a certain format: `aaaa-mm-dd`
+
 ## addDocument
 
-POST/GET
+POST
 
 `/addDocument`
 
-### Parameter
+- Create a new document with the values passed in parameters. Some of these parameters are needed.
+- Return the [document](../document_example.json) just created in a JSON format.
+
+### Parameters
 
 Any parameter can be added in the request, but only those who are effectively present
-in the [document model]() will be taken into account.
+in the [document model]() will be taken into account:
 
-*Go back to the [list](#extended-document-functionalities)*
+| Needed | Parameter           | Type   | Description                                 |
+| ------ | ------------------- | ------ | ------------------------------------------- |
+| ✔️     | **title**           | string | title of the document                       |
+| ✔️     | **subject**         | string | subject of the document                     |
+| ✔️     | **description**     | string | description of the document                 |
+| ❌     | **refDate**         | date   | date references the content of the document |
+| ❌     | **publicationDate** | date   | date when the document was published        |
+| ❌     | **type**            | string | type of the document (pdf, png, etc.)       |
+| ❌     | **quaternionX**     | float  | X axis of the rotation of the document      |
+| ❌     | **quaternionY**     | float  | Y axis of the rotation of the document      |
+| ❌     | **quaternionZ**     | float  | Z axis of the rotation of the document      |
+| ❌     | **quaternionW**     | float  | W axis of the rotation of the document      |
+| ❌     | **positionX**       | float  | X axis of the coordinates of the document   |
+| ❌     | **positionY**       | float  | Y axis of the coordinates of the document   |
+| ❌     | **positionZ**       | float  | Z axis of the coordinates of the document   |
+
+*Go back to the [list of functionalities](#extended-document-functionalities)*
 
 ## getDocument
 
 GET
 
-`/getDocument/{id of the document}`
+`/getDocument/{doc_id}`
 
-### Parameter
+- Return the [document](../document_example.json) whose the id is equal to `doc_id`.
 
-| Field | Type | Description |
-| --- | --- | --- |
-| idDocument | Integer | Id of the document requested. |
+### Variable
 
-Response (example):
-
-```
-{
-    "idDocument": 40,
-    "metadata": {
-        "id": 40,
-        "title": "Titre du document",
-        "subject": "Sujet du document",
-        "description": "Description du document",
-        "refDate": "2018-05-18",
-        "publicationDate": "2018-05-5",
-        "type": "pdf",
-        "link": "54d9d8f5d06ee6533f2591a6adf6c5e3.pdf",
-        "originalName": "fichier.pdf"
-    },
-    "visualization": {
-        "id": 36,
-        "quaternionX": 1.2,
-        "quaternionY": null,
-        "quaternionZ": null,
-        "quaternionW": null,
-        "positionX": 2.5,
-        "positionY": 2.3,
-        "positionZ": null
-    }
-}
-```
+| Name       | Type    | Description        |
+| ---------- | ------- | ------------------ |
+| **doc_id** | Integer | Id of the document |
 
 *Go back to the [list](#extended-document-functionalities)*
 
@@ -110,79 +104,32 @@ GET
 
 `/getDocuments`
 
+- Return a [list of documents](../documents_example.json) matching the criteria, given in parameter
+
 ### Parameters
 
-| dateType (optional) | String | Specify the type of date used to filter the documents. (&#39;refDate&#39; or &#39;publicationDate&#39; for example) |
-| --- | --- | --- |
-| refDate1 (optional) | Date | Lower reference date formatted as &#39;YYYY-MM-DD&#39;. |
-| refDate2 (optional) | Date | Upper reference date formatted as &#39;YYYY-MM-DD&#39;. |
-| publicationDate1 (optional) | Date | Lower publication date formatted as &#39;YYYY-MM-DD&#39;. |
-| publicationDate2 (optional) | Date | Upper publication date formatted as &#39;YYYY-MM-DD&#39;. |
-| documentType (optional) | String | Specify the type of documents we want. |
-| subject (optional) | String | Specify the subject of the documents we want. |
-| keyword (optional) | String | Keyword that will be used to filter the documents. |
-| Limit (optional) | Integer | Specify the number of documents that will be returned. |
+| Needed | Parameter           | Type   | Research   | Description                                 |
+| ------ | ------------------- | ------ | ---------- | ------------------------------------------- |
+| ❌     | **title**           | string | attributes | title of the document                       |
+| ❌     | **subject**         | string | attributes | subject of the document                     |
+| ❌     | **description**     | string | attributes | description of the document                 |
+| ❌     | **refDate**         | date   | temporal   | date references the content of the document |
+| ❌     | **publicationDate** | date   | temporal   | date when the document was published        |
+| ❌     | **keyword**         | date   | keyword    | keyword on which we make the research       |
 
-### Success 200
+On a **date** attribute, it is possible to make a temporal research, which means, we can specify an interval on whom we make the research. To do that, we simply add one of the special characters `<`and `>` after the name of the attribute. For instance, if we want all the documents with a **refDate** between the 12/07/1998 and the 15/07/2018 we can make the request: 
 
-| Type | Description |
-| --- | --- |
-| String | json string that contains information about all documents. If two date are provided, return the documents between them. If only the first date is provided, return all the documents with the same or a greater date. If only the second date is provided, return all the documents with the same or a lower date. |
+`../getDocuments?refDate>=1998-07-12?refDate<=2018-07-15`
 
-Response (example):
+We have four new parameters:
 
-```
-[
-    {
-        "idDocument": 47,
-        "metadata": {
-            "id": 47,
-            "title": "Document 1",
-            "subject": "",
-            "description": "",
-            "refDate": "2018-05-18",
-            "publicationDate": "2018-05-5",
-            "type": "pdf",
-            "link": "6f629ec80da1b0077b134626c8a9c415.pdf",
-            "originalName": "document1.pdf"
-        },
-        "visualization": {
-            "id": 43,
-            "quaternionX": 1.2,
-            "quaternionY": null,
-            "quaternionZ": null,
-            "quaternionW": null,
-            "positionX": null,
-            "positionY": 2.3,
-            "positionZ": null
-        }
-    },
-    {
-        "idDocument": 48,
-        "metadata": {
-            "id": 48,
-            "title": "Document 2",
-            "subject": "",
-            "description": "",
-            "refDate": "2018-05-18",
-            "publicationDate": "2018-05-5",
-            "type": "pdf",
-            "link": "7aea2b98f628c72f50661d672b05b987.pdf",
-            "originalName": "document2.pdf"
-        },
-        "visualization": {
-            "id": 44,
-            "quaternionX": 1.2,
-            "quaternionY": null,
-            "quaternionZ": null,
-            "quaternionW": null,
-            "positionX": null,
-            "positionY": 2.3,
-            "positionZ": null
-        }
-    }
-]
-```
+| Needed | Parameter            | Type   |
+| ------ | -------------------- | ------ |
+| ❌     | **refDate<**         | date   |
+| ❌     | **refDate>**         | date   |
+| ❌     | **publicationDate<** | date   |
+| ❌     | **publicationDate>** | date   |
+
 
 *Go back to the [list](#extended-document-functionalities)*
 
@@ -190,26 +137,34 @@ Response (example):
 
 POST
 
-`/editDocument/{id of the document}`
+`/editDocument/{doc_id}`
 
-### Parameter
+- Update the content of the document whose the id is equal to `doc_id`.
+- Return the updated [document](../document_example.json).
 
-| Field | Type | Description |
-| --- | --- | --- |
-| idDocument | Integer | Id of the document to edit. |
-| title | String | Title of the document. |
-| subject | String | Subject of the document. |
-| description | String | Description of the document. |
-| refDate | String | Reference date of the document. |
-| publicationDate | String | Publication date of the document. |
-| type | String | Type of the document. |
-| quaternionX | Double | X axis of the rotation of the document. |
-| quaternionY | Double | Y axis of the rotation of the document. |
-| quaternionZ | Double | Z axis of the rotation of the document. |
-| quaternionW | Double | W axis of the rotation of the document. |
-| positionX | Double | X axis of the coordinates of the document. |
-| positionY | Double | Y axis of the coordinates of the document. |
-| positionZ | Double | Z axis of the coordinates of the document. |
+### Variable
+
+| Name       | Type    | Description        |
+| ---------- | ------- | ------------------ |
+| **doc_id** | Integer | Id of the document |
+
+### Parameters
+
+| Needed | Parameter           | Type   | Description                                 |
+| ------ | ------------------- | ------ | ------------------------------------------- |
+| ❌     | **title**           | string | title of the document                       |
+| ❌     | **subject**         | string | subject of the document                     |
+| ❌     | **description**     | string | description of the document                 |
+| ❌     | **refDate**         | date   | date references the content of the document |
+| ❌     | **publicationDate** | date   | date when the document was published        |
+| ❌     | **type**            | string | type of the document (pdf, png, etc.)       |
+| ❌     | **quaternionX**     | float  | X axis of the rotation of the document      |
+| ❌     | **quaternionY**     | float  | Y axis of the rotation of the document      |
+| ❌     | **quaternionZ**     | float  | Z axis of the rotation of the document      |
+| ❌     | **quaternionW**     | float  | W axis of the rotation of the document      |
+| ❌     | **positionX**       | float  | X axis of the coordinates of the document   |
+| ❌     | **positionY**       | float  | Y axis of the coordinates of the document   |
+| ❌     | **positionZ**       | float  | Z axis of the coordinates of the document   |
 
 *Go back to the [list](#extended-document-functionalities)*
 
@@ -218,6 +173,14 @@ POST
 POST
 
 `/deleteDocument/{id of the document}`
+
+Delete the document whose the id is equal to `doc_id`
+
+### Variable
+
+| Name       | Type    | Description        |
+| ---------- | ------- | ------------------ |
+| **doc_id** | Integer | Id of the document |
 
 ### Parameter
 
