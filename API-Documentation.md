@@ -29,7 +29,7 @@ The routes presented in the following will remain valid.
 | Method | Route                                                       | Description                                 |
 | ------ | ----------------------------------------------------------- | ------------------------------------------- | 
 | `GET`  | [/addGuidedTour](#addguidedtour)                            | Creation of a guided tour                   |
-| `GET`  | [/getGuidedTour/`tour_id`](#getguidedtour)                  | Get the guided tour with the id 'tour_id'   |
+| `GET`  | [/getGuidedTour/`tour_id`](#getguidedtour)                  | Get the guided tour with the id `tour_id`   |
 | `GET`  | [/getGuidedTours](#getguidedtour)                           | Get the guided tours matching some criteria | 
 | `GET`  | [/addDocumentToGuidedTour](#adddocumenttoguidedtour)        | Add a document to a guided tour             |
 | `POST` | [/editGuidedTour/`tour_id`](#editguidedtourdocument)        | Edit the guided tour with the id `tour_id`  |                                
@@ -343,3 +343,34 @@ GET
 | **tour_id** | Integer | Id of the guided tour|
 
 *Go back to the [list](#guided-tour-functionalities)*
+
+
+# Limitations
+
+## Route names
+
+The names of the routes are not relevant and do not respect the 
+[REST specifications](https://msdn.microsoft.com/en-us/library/dd203052.aspx). 
+They should have been like this:
+
+### Extended Document
+
+| Method   | Route                                       | Description                                    |
+| -------- | ------------------------------------------- | ---------------------------------------------- |
+| `POST`   | [/document](#adddocument)                   | Creation of a new document                     |
+| `GET`    | [/document](#getdocuments)                  | Get all documents matching some criteria       |
+| `GET`    | [/document/`doc_id`](#getdocument)          | Get the document with the id value is `doc_id` |
+| `PUT`    | [/document/`doc_id`](#editdocument)         | Edit the document with the the id `doc_id`     |
+| `DELETE` | [/document/`doc_id`](#deletedocument)       | Delete the document with the id `doc_id`       |
+
+### Guided tour
+
+| Method   | Route                                                     | Description                                 |
+| -------- | --------------------------------------------------------- | ------------------------------------------- |
+| `POST`   | [/guidedtour](#addguidedtour)                             | Creation of a guided tour                   |
+| `POST`   | [/guidedtour/`tour_id`/document](#adddocumenttoguidedtour)| Add a document to the guided tour `tour_id` | 
+| `GET`    | [/guidedtour](#getguidedtour)                             | Get the guided tours matching some criteria | 
+| `GET`    | [/guidedtour/`tour_id`](#getguidedtour)                   | Get the guided tour with the id `tour_id`   |
+| `PUT`    | [/guidedtour/`tour_id`](#editguidedtourdocument)          | Edit the guided tour with the id `tour_id`  |                                
+| `PUT`    | [/guidedtour/`tour_id`/document](#editguidedtour)         | Edit a document associated with `tour_id`   |                                
+| `DELETE` | [/guidedtour/`tour_id`](#deleteguidedtour)                | Delete the tour with the id `tour_id`       |
