@@ -32,8 +32,8 @@ The routes presented in the following will remain valid.
 | `GET`  | [/getGuidedTour/`tour_id`](#getguidedtour)                  | Get the guided tour with the id `tour_id`   |
 | `GET`  | [/getGuidedTours](#getguidedtour)                           | Get the guided tours matching some criteria | 
 | `GET`  | [/addDocumentToGuidedTour](#adddocumenttoguidedtour)        | Add a document to a guided tour             |
-| `POST` | [/editGuidedTour/`tour_id`](#editguidedtourdocument)        | Edit the guided tour with the id `tour_id`  |                                
-| `POST` | [/editGuidedTourDocument/`tour_id`](#editguidedtour)        | Edit a document associated with `tour_id`   |                                
+| `POST` | [/editGuidedTour/`tour_id`](#editguidedtour)                | Edit the guided tour with the id `tour_id`  |                                
+| `POST` | [/editGuidedTourDocument/`tour_id`](#editguidedtourdocument)| Edit a document associated with `tour_id`   |                                
 | `GET`  | [/deleteGuidedTour/`tour_id`](#deleteguidedtour)            | Delete the tour with the id `tour_id`       |
 
 ## HTTP Status Code
@@ -372,6 +372,6 @@ They should have been like this:
 | `POST`   | [/guidedtour/`tour_id`/document](#adddocumenttoguidedtour)| Add a document to the guided tour `tour_id` | 
 | `GET`    | [/guidedtour](#getguidedtour)                             | Get the guided tours matching some criteria | 
 | `GET`    | [/guidedtour/`tour_id`](#getguidedtour)                   | Get the guided tour with the id `tour_id`   |
-| `PUT`    | [/guidedtour/`tour_id`](#editguidedtourdocument)          | Edit the guided tour with the id `tour_id`  |                                
-| `PUT`    | [/guidedtour/`tour_id`/document](#editguidedtour)         | Edit a document associated with `tour_id`   |                                
+| `PUT`    | [/guidedtour/`tour_id`](#editguidedtour)                  | Edit the guided tour with the id `tour_id`  |                                
+| `PUT`    | [/guidedtour/`tour_id`/document](#editguidedtourdocument) | Edit a document associated with `tour_id`   |                                
 | `DELETE` | [/guidedtour/`tour_id`](#deleteguidedtour)                | Delete the tour with the id `tour_id`       |
