@@ -308,7 +308,7 @@ GET
 
 ## editGuidedTourDocument
 
-GET
+POST
 
 `/editGuidedTourDocument/tour_id`
 
@@ -320,11 +320,12 @@ GET
 
 ### Parameters
 
-| Needed | Parameter | Type   | Description                              |
-| ------ | ----------| ------ | ---------------------------------------- |
-| ❌     | **text1** | string | information text 1 about the document    |
-| ❌     | **text2** | string | information text 2 about the document    |
-| ❌     | **title** | string | title of the document in the guided tour |
+| Needed | Parameter        | Type    | Description                                 |
+| ------ | -----------------| ------- | ------------------------------------------- |
+| ✔️     | **doc_position** | integer | Position of the document in the guided tour |
+| ❌     | **text1**        | string  | information text 1 about the document       |
+| ❌     | **text2**        | string  | information text 2 about the document       |
+| ❌     | **title**        | string  | title of the document in the guided tour    |
 
 *Go back to the [list](#guided-tour-functionalities)*
 
