@@ -1,1 +1,1 @@
-Welcome to the UDV-server wiki!
+Welcome to the UDV-Serv wiki!
